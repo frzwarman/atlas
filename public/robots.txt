@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atlas-world-awaits-fariz.pensieve-sup-5645.chatgpt.site/sitemap.xml

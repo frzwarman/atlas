@@ -1,0 +1,169 @@
+.atlas-dialog {
+  --dialog-ink: #243c35;
+  --dialog-paper: #f5f1e8;
+  position: fixed;
+  inset: 0;
+  width: min(920px, calc(100vw - 64px));
+  max-height: min(90dvh, 1000px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: var(--dialog-ink);
+  background: var(--dialog-paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9aab9d var(--dialog-paper);
+  box-shadow: 0 30px 100px #0005;
+}
+.atlas-dialog::backdrop { background: #101820bd; backdrop-filter: blur(9px); }
+.atlas-dialog[open] { animation: atlas-dialog-enter .35s ease both; }
+.atlas-dialog-close {
+  position: sticky;
+  top: 20px;
+  margin: 20px 20px -64px auto;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+  background: #101820a6;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.atlas-dialog-close:hover { background: #101820; transform: rotate(90deg); }
+.atlas-dialog :focus-visible { outline: 2px solid #c46e43; outline-offset: 4px; }
+.dialog-eyebrow { font-size: 9px; line-height: 1.8; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.dialog-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid #243c35;
+  padding: 16px 23px;
+  background: #243c35;
+  color: #f5f1e8;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .025em;
+  cursor: pointer;
+  transition: background .2s;
+}
+.dialog-action:hover { background: #345448; }
+.dialog-action:disabled { opacity: .6; cursor: wait; }
+.dialog-action svg { flex-shrink: 0; }
+.destination-dialog-hero { position: relative; height: 370px; overflow: hidden; color: #fff; }
+.destination-dialog-hero > .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.destination-dialog-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #101820b8, #1018200d 80%); }
+.destination-dialog-heading { position: absolute; bottom: 35px; left: 48px; right: 35px; z-index: 1; }
+.destination-dialog-heading h2 { margin: 7px 0 0; font: 400 clamp(64px, 8vw, 100px)/1 'Cormorant Garamond', Georgia, serif; letter-spacing: -.04em; }
+.destination-dialog-heading p { margin: 10px 0 0; font: italic 24px/1.2 'Cormorant Garamond', Georgia, serif; }
+.destination-dialog-heading .dialog-eyebrow span { padding: 0 8px; }
+.destination-dialog-body { padding: 38px 48px 44px; }
+.destination-dialog-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid #243c3526; }
+.destination-dialog-intro > p { margin: 0; font-size: 13px; line-height: 1.85; }
+.destination-dialog-intro dl { display: grid; gap: 18px; margin: 0; padding-left: 28px; border-left: 1px solid #243c3526; }
+.destination-dialog-intro dt, .inquiry-summary dt { font-size: 9px; color: #54645c; letter-spacing: .04em; margin-bottom: 4px; }
+.destination-dialog-intro dd { margin: 0; font: 25px/1.1 'Cormorant Garamond', Georgia, serif; }
+.destination-dialog-highlights { padding: 28px 0; border-bottom: 1px solid #243c3526; }
+.destination-dialog-highlights h3 { display: flex; gap: 10px; align-items: center; margin: 0 0 20px; font-size: 11px; font-weight: 500; }
+.destination-dialog-highlights ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0; margin: 0; list-style: none; }
+.destination-dialog-highlights li { font-size: 12px; line-height: 1.7; }
+.destination-dialog-highlights li span { display: block; color: #6f7868; font-size: 9px; margin-bottom: 8px; }
+.destination-dialog-itinerary { padding-top: 28px; }
+.itinerary-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.itinerary-heading h3 { font: 34px/1.2 'Cormorant Garamond', Georgia, serif; margin: 0; }
+.itinerary-note { margin: 10px 0 24px; font-size: 11px; line-height: 1.7; color: #54645c; }
+.destination-dialog-itinerary ol { list-style: none; padding: 0; margin: 0 0 28px; }
+.destination-dialog-itinerary li { display: grid; grid-template-columns: 100px 1fr; gap: 20px; border-top: 1px solid #243c3520; padding: 20px 0; }
+.destination-dialog-itinerary li > span { font-size: 9px; text-transform: uppercase; letter-spacing: .1em; padding-top: 5px; }
+.destination-dialog-itinerary h4 { font: 25px/1.2 'Cormorant Garamond', Georgia, serif; margin: 0 0 7px; }
+.destination-dialog-itinerary li p { font-size: 11px; line-height: 1.8; margin: 0; color: #54645c; }
+.atlas-inquiry-dialog { width: min(960px, calc(100vw - 64px)); }
+.atlas-inquiry-dialog .atlas-dialog-close { color: #243c35; background: #f5f1e8f2; border-color: #243c3540; }
+.atlas-inquiry-dialog .atlas-dialog-close:hover { background: #243c3512; }
+.inquiry-shell { display: grid; grid-template-columns: .8fr 1.2fr; min-height: 650px; }
+.inquiry-aside { position: relative; overflow: hidden; padding: 43px 34px; background: #243c35; color: #f5f1e8; display: flex; flex-direction: column; justify-content: space-between; }
+.inquiry-aside > *:not(.inquiry-globe) { position: relative; z-index: 1; }
+.inquiry-aside > p { font: 40px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: -.03em; margin: 90px 0 50px; }
+.inquiry-aside p em { font-weight: 400; color: #d9c5a3; }
+.inquiry-globe { position: absolute; width: 420px; height: 420px; left: -60px; top: 100px; opacity: .075; }
+.inquiry-aside-foot { font-size: 10px; line-height: 1.8; letter-spacing: .03em; opacity: .7; }
+.inquiry-main { padding: 43px 46px 30px; }
+.inquiry-step-label { display: flex; justify-content: space-between; align-items: center; padding-right: 35px; }
+.inquiry-step-label > span:last-child { font-size: 9px; color: #647169; letter-spacing: .05em; }
+.inquiry-main h2 { margin: 25px 0 13px; font: 45px/1.03 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+.inquiry-main h2 em { font-weight: 400; }
+.inquiry-intro { font-size: 11px; line-height: 1.8; color: #54645c; margin: 0; max-width: 340px; }
+.inquiry-progress { display: flex; gap: 5px; margin: 23px 0 26px; }
+.inquiry-progress span { width: 50%; height: 2px; background: #243c3526; }
+.inquiry-progress span:first-child, .inquiry-progress span.is-complete { background: #243c35; }
+.inquiry-fields { display: grid; gap: 20px; }
+.inquiry-field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.inquiry-field > span:first-child { font-size: 10px; line-height: 1.5; }
+.inquiry-field > span > small { margin-left: 5px; font-size: 9px; color: #6a736b; }
+.inquiry-field input, .inquiry-field select, .inquiry-field textarea { width: 100%; min-width: 0; min-height: 43px; padding: 10px 11px; border: 1px solid #243c3538; border-radius: 0; background: #fff3; color: #243c35; font: inherit; font-size: 11px; }
+.inquiry-field select { padding-right: 20px; }
+.inquiry-field input[type=date] { appearance: none; -webkit-appearance: none; }
+.inquiry-field input[type=date]::-webkit-date-and-time-value { text-align: left; }
+.inquiry-field textarea { resize: vertical; min-height: 88px; line-height: 1.7; }
+.inquiry-field input::placeholder, .inquiry-field textarea::placeholder { color: #778077; opacity: 1; }
+.inquiry-field [aria-invalid=true] { border-color: #ad4b32; }
+.inquiry-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.inquiry-field .inquiry-field-error { color: #9b3528; font-size: 10px; line-height: 1.5; }
+.inquiry-form-actions { display: flex; gap: 9px; margin-top: 27px; }
+.inquiry-form-actions .dialog-action { flex: 1; }
+.inquiry-back { display: grid; place-items: center; width: 50px; flex-shrink: 0; border: 1px solid #243c354d; background: transparent; color: #243c35; cursor: pointer; }
+.inquiry-privacy { color: #667168; font-size: 9px; line-height: 1.7; margin: 13px 0 0; }
+.inquiry-submit-error { margin-top: 18px; color: #9b3528; font-size: 11px; line-height: 1.7; }
+.inquiry-submit-error button { display: flex; align-items: center; gap: 10px; color: #243c35; background: none; padding: 3px 0; border: 0; border-bottom: 1px solid; cursor: pointer; font: inherit; }
+.inquiry-success { padding-top: 24px; }
+.inquiry-success-mark { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; border: 1px solid #243c354d; margin-bottom: 25px; }
+.inquiry-success h2 { margin-top: 15px; }
+.inquiry-success > p { margin: 18px 0 25px; font-size: 12px; line-height: 1.8; color: #54645c; }
+.inquiry-summary { display: grid; gap: 17px; border-block: 1px solid #243c3526; padding: 23px 0; margin: 0 0 28px; }
+.inquiry-summary dd { margin: 0; font-size: 12px; line-height: 1.6; }
+.inquiry-text-button { display: flex; align-items: center; gap: 10px; padding: 15px 0; color: #243c35; background: none; border: 0; cursor: pointer; font: inherit; font-size: 10px; }
+.inquiry-spinner { animation: inquiry-spin .7s linear infinite; }
+@keyframes inquiry-spin { to { transform: rotate(360deg); } }
+@keyframes atlas-dialog-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .atlas-dialog, .atlas-inquiry-dialog { width: calc(100vw - 24px); max-height: 94dvh; }
+  .atlas-dialog-close { top: 15px; margin: 15px 15px -59px auto; }
+  .destination-dialog-hero { height: 300px; }
+  .destination-dialog-heading { left: 25px; bottom: 25px; }
+  .destination-dialog-heading .dialog-eyebrow { font-size: 8px; letter-spacing: .1em; }
+  .destination-dialog-heading .dialog-eyebrow span { padding: 0 3px; }
+  .destination-dialog-body { padding: 28px 25px; }
+  .destination-dialog-intro { grid-template-columns: 1fr; gap: 24px; }
+  .destination-dialog-intro dl { display: grid; grid-template-columns: 1fr 1fr; padding: 0; border: 0; gap: 16px; }
+  .destination-dialog-highlights ul { grid-template-columns: 1fr; gap: 13px; }
+  .destination-dialog-highlights li { display: flex; align-items: baseline; gap: 15px; }
+  .destination-dialog-highlights li span { margin: 0; }
+  .itinerary-heading { align-items: start; flex-direction: column; gap: 7px; }
+  .destination-dialog-itinerary li { grid-template-columns: 62px 1fr; gap: 12px; }
+  .destination-dialog-itinerary h4 { font-size: 23px; }
+  .inquiry-shell { grid-template-columns: 1fr; min-height: 0; }
+  .inquiry-aside { display: none; }
+  .inquiry-main { padding: 35px 26px 27px; }
+  .inquiry-main h2 { font-size: 43px; margin-top: 28px; }
+  .inquiry-step-label { padding-right: 45px; }
+  .inquiry-fields { gap: 18px; }
+  .inquiry-field-row { gap: 10px; }
+  .inquiry-field input, .inquiry-field select, .inquiry-field textarea { font-size: 16px; padding: 10px 8px; }
+  .inquiry-success { padding-top: 30px; }
+  .dialog-action { font-size: 11px; padding-inline: 17px; }
+}
+@media (max-width: 400px) {
+  .inquiry-field-row { grid-template-columns: 1fr; gap: 18px; }
+  .destination-dialog-heading h2 { font-size: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-dialog[open], .inquiry-spinner { animation: none; }
+  .atlas-dialog *, .atlas-dialog *::before, .atlas-dialog *::after { transition: none !important; }
+}

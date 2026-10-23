@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+coverage/
+test-results/
+.openai/cache/
+.openai/deploy.json

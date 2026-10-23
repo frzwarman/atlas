@@ -1,0 +1,6 @@
+/* Drei attaches OrbitControls to Fiber's event wrapper and sets its inline
+   touch-action to none. Allow vertical gestures through the whole input tree. */
+.atlas-globe-input,
+.atlas-globe-input canvas {
+  touch-action: pan-y !important;
+}

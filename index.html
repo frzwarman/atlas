@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#243C35" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin.woff2" crossorigin />
+    <title>ATLAS — The World Awaits | Extraordinary Journeys</title>
+    <meta name="description" content="Go beyond the ordinary with ATLAS. Discover thoughtfully curated journeys to Japan, Switzerland, Iceland, Indonesia, Italy, and Morocco, designed around you." />
+    <link rel="canonical" href="https://atlas-world-awaits-fariz.pensieve-sup-5645.chatgpt.site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ATLAS — The World Awaits" />
+    <meta property="og:description" content="Extraordinary journeys. Unforgettable stories. A world waiting to be discovered." />
+    <meta property="og:url" content="https://atlas-world-awaits-fariz.pensieve-sup-5645.chatgpt.site/" />
+    <meta property="og:image" content="https://atlas-world-awaits-fariz.pensieve-sup-5645.chatgpt.site/images/hero-mountains-1280.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/images/hero-mountains-1920.webp" imagesrcset="/images/hero-mountains-640.webp 640w, /images/hero-mountains-1280.webp 1280w, /images/hero-mountains-1920.webp 1920w" imagesizes="(max-width: 600px) 900px, 100vw" fetchpriority="high" />
+    <style>
+      body { margin: 0; background: #f5f1e8; }
+      #atlas-startup { box-sizing: border-box; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; padding: 40px clamp(24px, 5vw, 90px); background: #243c35; color: #f5f1e8; font-family: Arial, sans-serif; }
+      #atlas-startup::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #101820c9, #10182040), linear-gradient(0deg, #101820ad, transparent 60%); }
+      #atlas-startup > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .atlas-startup-brand { font-size: 29px; letter-spacing: .2em; }
+      .atlas-startup-brand small { display: block; margin-top: 7px; font-size: 6px; letter-spacing: .32em; }
+      .atlas-startup-content { margin: auto 0; padding: 90px 0 70px; }
+      .atlas-startup-content > span { font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+      .atlas-startup-content h1 { font: 400 clamp(52px, 9.8vw, 155px)/.98 Georgia, serif; letter-spacing: -.055em; margin: 28px 0; }
+      .atlas-startup-content p { max-width: 340px; font-size: 12px; line-height: 1.9; }
+      .atlas-startup-status { margin-top: 28px; color: #f5f1e8b8; }
+      #atlas-startup-help { display: none; }
+      #atlas-startup[data-stalled] #atlas-startup-help { display: block; }
+      #atlas-startup[data-stalled] .atlas-startup-status { display: none; }
+      .atlas-startup-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding-top: 23px; border-top: 1px solid #f5f1e84d; font-size: 10px; line-height: 1.8; }
+      #atlas-startup a { color: inherit; text-underline-offset: 5px; display: inline-flex; align-items: center; min-height: 44px; }
+      #atlas-startup a:focus-visible { outline: 2px solid #d9c5a3; outline-offset: 5px; }
+      @media(max-width: 600px) { #atlas-startup { padding-top: 28px; } #atlas-startup > img { object-position: 62% center; } .atlas-startup-content { padding-top: 80px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main id="atlas-startup" aria-labelledby="atlas-startup-title">
+        <img src="/images/hero-mountains-1280.webp" srcset="/images/hero-mountains-640.webp 640w, /images/hero-mountains-1280.webp 1280w, /images/hero-mountains-1920.webp 1920w" sizes="(max-width: 600px) 900px, 100vw" alt="" width="1920" height="1280" fetchpriority="high" />
+        <div class="atlas-startup-brand">ATLAS<small>THE WORLD AWAITS</small></div>
+        <div class="atlas-startup-content">
+          <span>For the endlessly curious</span>
+          <h1 id="atlas-startup-title">BEYOND<br />THE ORDINARY.</h1>
+          <p>Extraordinary journeys. Unforgettable stories. A world waiting to be discovered.</p>
+          <p class="atlas-startup-status" role="status">Preparing your journey…</p>
+          <p id="atlas-startup-help" role="status">The experience couldn’t finish loading. Check your connection, then reload the page to continue.</p>
+          <noscript><style>.atlas-startup-status { display: none; }</style><p>Enable JavaScript to explore destinations and plan your journey.</p></noscript>
+        </div>
+        <div class="atlas-startup-footer">
+          <span>Japan · Switzerland · Iceland<br />Indonesia · Italy · Morocco</span>
+          <a href="">Reload the experience ↗</a>
+        </div>
+      </main>
+    </div>
+    <script>
+      // The first view is real content, replaced as soon as React is ready.
+      // A failed or stalled module request must never leave an empty canvas.
+      (() => {
+        const revealRecovery = () => document.getElementById('atlas-startup')?.setAttribute('data-stalled', '');
+        const timer = window.setTimeout(revealRecovery, 12000);
+        const onError = (event) => {
+          if (event instanceof ErrorEvent || event.target instanceof HTMLScriptElement) revealRecovery();
+        };
+        window.addEventListener('error', onError, true);
+        window.addEventListener('unhandledrejection', revealRecovery);
+        window.addEventListener('atlas:booted', () => {
+          window.clearTimeout(timer);
+          window.removeEventListener('error', onError, true);
+          window.removeEventListener('unhandledrejection', revealRecovery);
+        }, { once: true });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
