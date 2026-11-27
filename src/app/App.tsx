@@ -14,6 +14,8 @@ import { Experiences } from '../sections/Experiences'
 import { About } from '../sections/About'
 import { Testimonials } from '../sections/Testimonials'
 import { FinalCTA } from '../sections/FinalCTA'
+import { Marquee } from '../components/motion/Marquee'
+import { revealOnScroll } from '../lib/motion'
 import type { Destination } from '../types'
 
 const DestinationDialog = lazy(() => import('../components/ui/DestinationDialog').then(module => ({ default: module.DestinationDialog })))
@@ -21,6 +23,11 @@ const InquiryDialog = lazy(() => import('../components/ui/InquiryDialog').then(m
 
 export default function App() {
   useEffect(() => { window.dispatchEvent(new Event('atlas:booted')) }, [])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const stop = revealOnScroll(document)
+    return stop
+  }, [])
   const [destination, setDestination] = useState<Destination | null>(null)
   const [inquiry, setInquiry] = useState(false)
   const [preferredDestination, setPreferredDestination] = useState('')
@@ -42,6 +49,7 @@ export default function App() {
       <Exploration />
       <Globe onExplore={setDestination} />
       <Destinations onExplore={setDestination} />
+      <Marquee />
       <Journey />
       <Experiences onPlan={plan} />
       <About />

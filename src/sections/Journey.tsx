@@ -20,7 +20,7 @@ export function Journey() {
     if (reduced) return stopWarming
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 900px) and (min-height: 700px) and (pointer: fine)', () => {
+      mm.add('(min-height: 500px)', () => {
         const stage = root.current?.querySelector<HTMLElement>('.journey-stage')
         if (!stage) return
         const slides = gsap.utils.toArray<HTMLElement>('.journey-act')
@@ -53,11 +53,14 @@ export function Journey() {
             .to({}, { duration: .35 })
         })
         ScrollTrigger.create({ animation: timeline, trigger: stage, start: 'top top', end: () => `+=${stage.clientHeight * 2.25}`, scrub: .4, pin: true, anticipatePin: 1, invalidateOnRefresh: true })
-        gsap.to('.journey-plane', { x: 120, y: -35, rotate: 10, ease: 'none', scrollTrigger: { trigger: '.journey-intro', start: 'top bottom', end: 'bottom top', scrub: .6 } })
         return () => {
           stage.classList.remove('is-scroll-enhanced')
           progressBars.forEach(bar => bar.style.removeProperty('--act-progress'))
         }
+      })
+      // The plane flies on every screen size, not only where scenes pin.
+      mm.add('(min-width: 0px)', () => {
+        gsap.to('.journey-plane', { x: () => Math.min(root.current?.clientWidth ?? 600, 1200) * .6, y: -35, rotate: 10, ease: 'none', scrollTrigger: { trigger: '.journey-intro', start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } })
       })
     }, root)
     return () => { ctx.revert(); stopWarming() }

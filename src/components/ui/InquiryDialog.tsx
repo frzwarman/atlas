@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, Check, Download, Globe2, LoaderCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Globe2, LoaderCircle } from 'lucide-react'
 import { destinations } from '../../data/destinations'
 import {
-  createInquiryAdapter, createJourneyBrief, downloadJourneyBrief, initialInquiry,
+  createInquiryAdapter, createJourneyBrief, initialInquiry,
   localDateString, validateInquiry, type InquiryDraft, type InquiryErrors, type InquiryField, type InquiryResult,
 } from '../../lib/inquiry'
 import { Dialog } from './Dialog'
@@ -108,21 +108,16 @@ function InquiryForm({ titleId, initialDestination, onClose }: { titleId: string
         {result ? (
           <div className="inquiry-success">
             <span className="inquiry-success-mark"><Check size={24} strokeWidth={1.4} /></span>
-            <span className="dialog-eyebrow">{result.status === 'sent' ? 'The first step, taken' : 'A world of possibility'}</span>
-            <h2 id={titleId} ref={statusRef} tabIndex={-1}>{result.status === 'sent' ? 'Your next chapter is in motion.' : 'Your journey brief is ready.'}</h2>
+            <span className="dialog-eyebrow">The first step, taken</span>
+            <h2 id={titleId} ref={statusRef} tabIndex={-1}>Your next chapter is in motion.</h2>
             <p role="status">
-              {result.status === 'sent'
-                ? 'Your inquiry has been received. Keep a copy of your journey brief below.'
-                : result.saved
-                  ? 'Saved on this device. It has not been sent to ATLAS.'
-                  : 'Your brief is ready to download. This browser could not save it, and it has not been sent to ATLAS.'}
+              Your journey brief has been sent to our team. We’ll be in touch at {result.brief.email}.
             </p>
             <dl className="inquiry-summary">
               <div><dt>Somewhere extraordinary</dt><dd>{result.brief.destination}</dd></div>
               <div><dt>Your traveling party</dt><dd>{result.brief.travelers} {result.brief.travelers === 1 ? 'traveler' : 'travelers'}</dd></div>
               <div><dt>Your dates</dt><dd>{formatDate(result.brief.startDate)} — {formatDate(result.brief.endDate)}</dd></div>
             </dl>
-            <button type="button" className="dialog-action" onClick={() => downloadJourneyBrief(result.brief)}>Download your brief <Download size={18} /></button>
             <button type="button" className="inquiry-text-button" onClick={onClose}>Keep exploring <ArrowRight size={16} /></button>
           </div>
         ) : (
@@ -171,18 +166,16 @@ function InquiryForm({ titleId, initialDestination, onClose }: { titleId: string
                   <label className="inquiry-field"><span>Anything else we should know? <small>Optional</small></span><textarea rows={3} placeholder="A special occasion, a place you’ve always dreamed of, or the way you like to travel…" maxLength={3000} {...fieldProps('requirements')} />{errorFor('requirements')}</label>
                 </div>
               )}
-              {submitError && <div className="inquiry-submit-error" role="alert"><p>{submitError}</p><button type="button" onClick={() => downloadJourneyBrief(createJourneyBrief(draft))}>Download your brief instead <Download size={14} /></button></div>}
+              {submitError && <div className="inquiry-submit-error" role="alert"><p>{submitError}</p></div>}
               <div className="inquiry-form-actions">
                 {step === 1 && <button type="button" className="inquiry-back" disabled={submitting} onClick={() => { setStep(0); setErrors({}); focusField('destination') }} aria-label="Back to journey details"><ArrowLeft size={18} /></button>}
                 <button type="submit" className="dialog-action" disabled={submitting}>
                   {submitting ? <>Preparing your journey <LoaderCircle className="inquiry-spinner" size={18} /></>
                     : step === 0 ? <>A little about you <ArrowRight size={18} /></>
-                      : <>{endpoint ? 'Send your inquiry' : 'Create your journey brief'} <ArrowRight size={18} /></>}
+                      : <>Send your inquiry <ArrowRight size={18} /></>}
                 </button>
               </div>
-              <p className="inquiry-privacy">{endpoint
-                ? 'Your details are used to respond to your travel inquiry.'
-                : 'This preview saves your brief on this device. Your details are not sent to ATLAS. You can download a copy at the end.'}</p>
+              <p className="inquiry-privacy">Your details are used to respond to your travel inquiry.</p>
             </form>
           </>
         )}

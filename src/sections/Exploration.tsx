@@ -18,7 +18,7 @@ export function Exploration() {
     if (reduced) return stopWarming
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 900px) and (min-height: 700px) and (pointer: fine)', () => {
+      mm.add('(min-height: 500px)', () => {
         const stage = ref.current?.querySelector<HTMLElement>('.worlds')
         if (!stage) return
         const slides = gsap.utils.toArray<HTMLElement>('.world-scene')
@@ -51,7 +51,7 @@ export function Exploration() {
     <div className="exploration-intro section-padding">
       <p className="section-label"><span>01 / The art of exploration</span><ArrowDownRight size={22} /></p>
       <h2 id="exploration-title">Some journeys change<br />your location.</h2>
-      <div className="exploration-bottom"><span className="small-compass">↗</span><p>Others change the way<br />you see the world.</p><p className="body-copy">We believe the best journeys move you.<br />Beyond the familiar. Into the extraordinary.<br />And a little closer to yourself.</p></div>
+      <div className="exploration-bottom"><span className="small-compass">↗</span><p>Others change the way<br />you see the world.</p></div>
     </div>
     <div className="worlds">
       {worlds.map((world, i) => <article className="world-scene" key={world.image}>

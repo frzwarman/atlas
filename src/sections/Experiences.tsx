@@ -5,12 +5,12 @@ import { Photo } from '../components/ui/Photo'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const experiences = [
-  { title: 'Adventure & exploration', image: 'iceland', copy: 'Take the trail that makes you feel alive. Glacier walks, mountain summits, and wild places worth the journey.', destination: 'Iceland', detail: 'For the wild at heart' },
-  { title: 'Luxury escapes', image: 'italy', copy: 'Beautiful places. Thoughtful details. The rare luxury of having nothing to do but enjoy where you are.', destination: 'Italy', detail: 'The pleasure of slowing down' },
-  { title: 'Romantic getaways', image: 'ocean', copy: 'A secluded cove, a table for two, and a horizon that seems to belong only to you.', destination: 'Indonesia', detail: 'Just the two of you' },
-  { title: 'Cultural immersion', image: 'japan', copy: 'Meet the makers, share the table, and discover the stories that give a place its soul.', destination: 'Japan', detail: 'Go a little deeper' },
-  { title: 'Nature & wildlife', image: 'forest', copy: 'Step into the quiet. Explore living landscapes with local guides and a lighter footprint.', destination: 'Switzerland', detail: 'A different kind of connection' },
-  { title: 'Private journeys', image: 'morocco', copy: 'Your people. Your pace. A journey imagined from the ground up, around the things you love.', destination: 'Morocco', detail: 'Entirely, unmistakably yours' },
+  { title: 'Adventure & exploration', image: 'iceland', copy: 'Glaciers. Summits. Wild places.', destination: 'Iceland', detail: 'For the wild at heart' },
+  { title: 'Luxury escapes', image: 'italy', copy: 'Slow mornings. Nothing to do.', destination: 'Italy', detail: 'The pleasure of slowing down' },
+  { title: 'Romantic getaways', image: 'ocean', copy: 'A quiet cove. A table for two.', destination: 'Indonesia', detail: 'Just the two of you' },
+  { title: 'Cultural immersion', image: 'japan', copy: 'Meet the makers. Share the table.', destination: 'Japan', detail: 'Go a little deeper' },
+  { title: 'Nature & wildlife', image: 'forest', copy: 'Living landscapes. Local guides.', destination: 'Switzerland', detail: 'A different kind of connection' },
+  { title: 'Private journeys', image: 'morocco', copy: 'Your people. Your pace.', destination: 'Morocco', detail: 'Entirely, unmistakably yours' },
 ]
 export function Experiences({ onPlan }: { onPlan: (destination?: string) => void }) {
   const [active, setActive] = useState(0)
@@ -21,7 +21,7 @@ export function Experiences({ onPlan }: { onPlan: (destination?: string) => void
     <div className="experience-layout">
       <div className="experience-list" role="tablist" aria-label="Types of travel" aria-orientation="vertical">
         {experiences.map((item, i) => <button key={item.title} role="tab" id={`experience-tab-${i}`} aria-selected={active === i} aria-controls="experience-panel" tabIndex={active === i ? 0 : -1}
-          className={`experience-item ${active === i ? 'active' : ''}`} onClick={() => setActive(i)}
+          data-rise className={`experience-item ${active === i ? 'active' : ''}`} onClick={() => setActive(i)}
           onKeyDown={event => {
             let next: number
             if (event.key === 'ArrowDown') next = (i + 1) % experiences.length
