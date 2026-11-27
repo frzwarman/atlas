@@ -3,7 +3,6 @@ import { X } from 'lucide-react'
 import './dialogs.css'
 
 let activeDialogs = 0
-let previousOverflow = ''
 let externalTrigger: HTMLElement | null = null
 
 interface DialogProps {
@@ -27,8 +26,6 @@ export function Dialog({ open, onClose, labelledBy, children, className = '' }: 
     if (focused && focused !== document.body && !focused.closest('dialog')) externalTrigger = focused
     const previousFocus = externalTrigger
     if (activeDialogs === 0) {
-      previousOverflow = document.documentElement.style.overflow
-      document.documentElement.style.overflow = 'hidden'
       window.dispatchEvent(new Event('atlas:dialog-open'))
     }
     activeDialogs += 1
@@ -37,7 +34,6 @@ export function Dialog({ open, onClose, labelledBy, children, className = '' }: 
       dialog.close()
       activeDialogs = Math.max(0, activeDialogs - 1)
       if (activeDialogs === 0) {
-        document.documentElement.style.overflow = previousOverflow
         window.dispatchEvent(new Event('atlas:dialog-close'))
       }
       queueMicrotask(() => {
@@ -55,10 +51,11 @@ export function Dialog({ open, onClose, labelledBy, children, className = '' }: 
       className={`atlas-dialog ${className}`}
       aria-labelledby={labelledBy}
       data-lenis-prevent
+      closedby="any"
       onCancel={(event) => { event.preventDefault(); onCloseRef.current() }}
       onPointerDown={(event) => {
         const rect = event.currentTarget.getBoundingClientRect()
-        backdropPointer.current = event.target === event.currentTarget
+        backdropPointer.current = !('closedBy' in HTMLDialogElement.prototype) && event.target === event.currentTarget
           && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)
       }}
       onClick={() => {

@@ -15,9 +15,18 @@
   scrollbar-width: thin;
   scrollbar-color: #9aab9d var(--dialog-paper);
   box-shadow: 0 30px 100px #0005;
+  opacity: 0;
+  transition: opacity .3s ease-out, transform .3s ease-out, display .3s, overlay .3s;
+  transition-behavior: allow-discrete;
 }
-.atlas-dialog::backdrop { background: #101820bd; backdrop-filter: blur(9px); }
-.atlas-dialog[open] { animation: atlas-dialog-enter .35s ease both; }
+.atlas-dialog[open] {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { transform: none; @starting-style { transform: translateY(14px); } }
+}
+@media (prefers-reduced-motion: no-preference) { .atlas-dialog { transform: translateY(14px); } }
+.atlas-dialog::backdrop { background: #10182000; backdrop-filter: blur(9px); overflow: hidden; overscroll-behavior: contain; transition: background-color .3s ease-out, display .3s, overlay .3s; transition-behavior: allow-discrete; }
+.atlas-dialog[open]::backdrop { background: #101820bd; @starting-style { background: #10182000; } }
 .atlas-dialog-close {
   position: sticky;
   top: 20px;
@@ -131,7 +140,6 @@
 .inquiry-text-button { display: flex; align-items: center; gap: 10px; padding: 15px 0; color: #243c35; background: none; border: 0; cursor: pointer; font: inherit; font-size: 10px; }
 .inquiry-spinner { animation: inquiry-spin .7s linear infinite; }
 @keyframes inquiry-spin { to { transform: rotate(360deg); } }
-@keyframes atlas-dialog-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) {
   .atlas-dialog, .atlas-inquiry-dialog { width: calc(100vw - 24px); max-height: 94dvh; }
   .atlas-dialog-close { top: 15px; margin: 15px 15px -59px auto; }
